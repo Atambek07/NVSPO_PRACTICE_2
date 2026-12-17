@@ -6,10 +6,11 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Менеджер задач", page_icon="✅", layout="wide")
+st.set_page_config(page_title="Менеджер задач", page_icon=":material/checklist:", layout="wide")
 
 PRIORITIES = ["Низкий", "Средний", "Высокий"]
-MARKERS = {"Высокий": "🔴", "Средний": "🟡", "Низкий": "🟢"}
+# приоритет — приглушённая метка: цвет несёт смысл, а не украшение
+BADGES = {"Высокий": ":red-badge[Высокий]", "Средний": ":orange-badge[Средний]", "Низкий": ":gray-badge[Низкий]"}
 TASKS_FILE = Path(__file__).with_name("tasks.json")
 
 
@@ -79,7 +80,8 @@ def is_overdue(task: dict) -> bool:
 
 
 # ---------- интерфейс ----------
-st.title("✅ Менеджер задач")
+st.caption("Практическая работа 2 · Виджеты, макет и состояние")
+st.title("Менеджер задач")
 
 with st.sidebar:
     st.header("Новая задача")
@@ -141,11 +143,11 @@ with tab_tasks:
         # значение берётся из session_state по стабильному ключу (id), а не из value=
         st.session_state.setdefault(f"done_{t['id']}", t["done"])
         left.checkbox(label, key=f"done_{t['id']}", on_change=toggle_task, args=(t["id"],))
-        mid.write(f"{MARKERS[t['priority']]} {t['priority']}")
+        mid.markdown(BADGES[t['priority']])
         if t["due"]:
             due_text = date.fromisoformat(t["due"]).strftime("%d.%m.%Y")
-            due_col.write(f"⏰ {due_text}" if is_overdue(t) else due_text)
-        right.button("🗑️", key=f"del_{t['id']}", on_click=delete_task, args=(t["id"],))
+            due_col.markdown(f":red[:material/schedule: {due_text}]" if is_overdue(t) else due_text)
+        right.button(":material/delete:", help="Удалить задачу", key=f"del_{t['id']}", on_click=delete_task, args=(t["id"],))
 
 with tab_stats:
     if not tasks:

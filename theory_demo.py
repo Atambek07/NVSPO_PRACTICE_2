@@ -1,7 +1,7 @@
 """Шаг 1: примеры из теории — макет и счётчик в session_state."""
 import streamlit as st
 
-st.set_page_config(page_title="Лаба 2", page_icon="🧩", layout="wide")
+st.set_page_config(page_title="Лаба 2", page_icon=":material/dashboard:", layout="wide")
 
 with st.sidebar:
     st.header("Настройки")
