@@ -19,3 +19,4 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 tasks.json
+.~*
